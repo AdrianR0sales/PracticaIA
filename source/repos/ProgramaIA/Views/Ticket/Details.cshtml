@@ -1,0 +1,5 @@
+@model ProgramaIA.Models.Ticket
+@{ ViewData["Title"] = "Detalle del ticket"; }
+<h1>@Model.TicketNumber</h1>
+<dl class="row"><dt class="col-sm-3">Título</dt><dd class="col-sm-9">@Model.Title</dd><dt class="col-sm-3">Descripción</dt><dd class="col-sm-9">@Model.Description</dd><dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@Model.Status?.Name</dd><dt class="col-sm-3">Prioridad</dt><dd class="col-sm-9">@Model.Priority?.Name</dd></dl>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

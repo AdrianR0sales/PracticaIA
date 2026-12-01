@@ -1,0 +1,9 @@
+@model ProgramaIA.ViewModels.CreateUserTicketViewModel
+@{ ViewData["Title"] = "Nuevo ticket"; }
+<h1>Nuevo ticket</h1>
+<form asp-action="CreateUserTicket" method="post" class="col-md-8">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Title" class="form-control" placeholder="Título" />
+    <textarea asp-for="Description" class="form-control mt-2" placeholder="Descripción"></textarea>
+    <button class="btn btn-primary mt-3">Guardar</button>
+</form>

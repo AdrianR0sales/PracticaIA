@@ -1,0 +1,7 @@
+@model IEnumerable<ProgramaIA.Models.Ticket>
+@{ ViewData["Title"] = "Tickets"; }
+<h1>Tickets</h1>
+<a asp-action="CreateUserTicket" class="btn btn-primary mb-3">Nuevo ticket</a>
+<table class="table"><thead><tr><th>Número</th><th>Título</th><th>Estado</th><th>Prioridad</th><th></th></tr></thead><tbody>
+@foreach (var ticket in Model) { <tr><td>@ticket.TicketNumber</td><td>@ticket.Title</td><td>@ticket.Status?.Name</td><td>@ticket.Priority?.Name</td><td><a asp-action="Details" asp-route-id="@ticket.Id">Ver</a>@if (User.IsInRole("Admin")) { <a asp-action="Edit" asp-route-id="@ticket.Id" class="ms-2">Editar</a> }</td></tr> }
+</tbody></table>

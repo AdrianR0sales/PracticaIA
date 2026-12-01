@@ -1,0 +1,12 @@
+@model ProgramaIA.Models.Ticket
+@{ ViewData["Title"] = "Editar ticket"; }
+<h1>Editar ticket</h1>
+<form asp-action="Edit" method="post" class="col-md-8">
+    <input asp-for="Id" type="hidden" /><input asp-for="TicketNumber" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Title" class="form-control" />
+    <textarea asp-for="Description" class="form-control mt-2"></textarea>
+    <select asp-for="StatusId" asp-items="@(new SelectList(ViewBag.Statuses, "Id", "Name"))" class="form-select mt-2"></select>
+    <select asp-for="PriorityId" asp-items="@(new SelectList(ViewBag.Priorities, "Id", "Name"))" class="form-select mt-2"></select>
+    <button class="btn btn-primary mt-3">Guardar</button>
+</form>

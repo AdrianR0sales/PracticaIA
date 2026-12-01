@@ -1,0 +1,5 @@
+@model IEnumerable<ProgramaIA.Models.Ticket>
+@{ ViewData["Title"] = "Mis tickets"; }
+<h1>Mis tickets</h1>
+<a asp-action="CreateUserTicket" class="btn btn-primary mb-3">Nuevo ticket</a>
+<partial name="Index" model="Model" />
